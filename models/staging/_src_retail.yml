@@ -1,0 +1,150 @@
+version: 2                                                                                                 
+
+sources:
+  - name: raw
+    tables:
+      - name: olist_customers_dataset
+        columns:
+          - name: customer_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: customer_unique_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: customer_zip_code_prefix
+            data_type: number
+            data_tests: [not_null]
+          - name: customer_city
+            data_type: varchar
+          - name: customer_state
+            data_type: varchar
+
+      - name: olist_geolocation_dataset
+        columns:
+          - name: geolocation_zip_code_prefix
+            data_type: number
+          - name: geolocation_lat
+            data_type: float
+          - name: geolocation_lng
+            data_type: float
+          - name: geolocation_city
+            data_type: varchar
+          - name: geolocation_state
+            data_type: varchar
+
+      - name: olist_order_items_dataset
+        columns:
+          - name: order_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: order_item_id
+            data_type: number
+            data_tests: [unique, not_null]
+          - name: product_id
+            data_type: varchar
+            data_tests: [not_null]
+          - name: seller_id
+            data_type: varchar
+          - name: shipping_limit_date
+            data_type: varchar
+          - name: price
+            data_type: float
+          - name: freight_value
+            data_type: float
+
+      - name: olist_order_payments_dataset
+        columns:
+          - name: order_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: payment_sequential
+            data_type: number
+          - name: payment_type
+            data_type: varchar
+          - name: payment_installments
+            data_type: number
+          - name: payment_value
+            data_type: float
+
+      - name: olist_order_reviews_dataset
+        columns:
+          - name: review_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: order_id
+            data_type: varchar
+            data_tests: [not_null]
+          - name: review_score
+            data_type: number
+          - name: review_comment_title
+            data_type: varchar
+          - name: review_comment_message
+            data_type: varchar
+          - name: review_creation_date
+            data_type: varchar
+          - name: review_answer_timestamp
+            data_type: varchar
+
+      - name: olist_orders_dataset
+        columns:
+          - name: order_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: customer_id
+            data_type: varchar
+            description: "Foreign key to customer"
+          - name: order_status
+            data_type: varchar
+          - name: order_purchase_timestamp
+            data_type: varchar
+          - name: order_approved_at
+            data_type: varchar
+          - name: order_delivered_carrier_date
+            data_type: varchar
+          - name: order_delivered_customer_date
+            data_type: varchar
+          - name: order_estimated_delivery_date
+            data_type: varchar
+
+      - name: olist_products_dataset
+        columns:
+          - name: product_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: product_category_name
+            data_type: varchar
+          - name: product_name_lenght
+            data_type: float
+          - name: product_description_lenght
+            data_type: float
+          - name: product_photos_qty
+            data_type: float
+          - name: product_weight_g
+            data_type: float
+          - name: product_length_cm
+            data_type: float
+          - name: product_height_cm
+            data_type: float
+          - name: product_width_cm
+            data_type: float
+
+      - name: olist_sellers_dataset
+        columns:
+          - name: seller_id
+            data_type: varchar
+            data_tests: [unique, not_null]
+          - name: seller_zip_code_prefix
+            data_type: number
+            data_tests: [not_null]
+          - name: seller_city
+            data_type: varchar
+            data_tests: [not_null]
+          - name: seller_state
+            data_type: varchar
+
+      - name: product_category_name_translation
+        columns:
+          - name: product_category_name
+            data_type: varchar
+          - name: product_category_name_english
+            data_type: varchar

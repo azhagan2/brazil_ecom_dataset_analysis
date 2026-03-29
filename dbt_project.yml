@@ -1,0 +1,24 @@
+name: ecommerce
+
+profile: ecommerce
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+macro-paths: ["macros"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  # Builds seeds into '<your_schema_name>_raw'
+  jaffle_shop:
+    +schema: raw
+
+models:
+  ecommerce:
+    staging:
+      +schema: raw
+      +materialized: view
+      # This is where you can define your source models and their tests
+      # For example:
+

@@ -1,0 +1,26 @@
+
+models:
+  - name: stg_customers
+    description: ""
+    columns:
+  - name: stg_orders
+    description: ""
+    columns:
+  - name: stg_order_items
+    description: ""
+    columns:
+  - name: stg_products
+    description: ""
+    columns:
+  - name: stg_payments
+    description: ""
+    columns:
+  - name: stg_reviews
+    description: ""
+    columns:
+  - name: stg_sellers
+    description: ""
+    columns:
+  - name: stg_locations
+    description: ""
+    columns:
